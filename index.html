@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Amr & Maya ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{background:#050505;color:#fff;text-align:center;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at top,#5a0000,#050505 50%);z-index:-2}
+.screen{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px}
+.hidden{display:none}
+.glow{text-shadow:0 0 10px #ff4d6d,0 0 20px #ff4d6d,0 0 40px #ff4d6d}
+input{width:320px;max-width:90%;padding:15px;border-radius:15px;border:2px solid #ff4d6d;background:transparent;color:#fff}
+button{padding:15px 30px;border:none;border-radius:15px;background:#ff4d6d;color:#fff;cursor:pointer;margin-top:15px}
+#slide{width:380px;max-width:90vw;height:500px;object-fit:cover;border-radius:20px;box-shadow:0 0 30px rgba(255,77,109,.5)}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.counter div{padding:10px}
+.counter span{font-size:40px;color:#ff4d6d;font-weight:bold}
+.card{background:rgba(255,255,255,.05);padding:20px;border-radius:20px;max-width:700px;margin-top:20px}
+.heart{position:fixed;top:-20px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+
+<div id="login" class="screen">
+<h1 class="glow">❤️ Amr & Maya ❤️</h1>
+<h3>A small surprise is waiting for you...</h3>
+<input type="password" id="pass" placeholder="Password">
+<button onclick="openGift()">Open My Gift 🎁</button>
+</div>
+
+<div id="main" class="screen hidden">
+<h1 class="glow">❤️ Welcome My Love ❤️</h1>
+<img id="control" src="1.jpg">
+<img id="control" src="2.jpg">
+<img id="control" src="3.jpg">
+<img id="control" src="4.jpg">
+<img id="control" src="5.jpg">
+<img id="control" src="6.jpg">
+<img id="control" src="7.jpg">
+<img id="control" src="8.jpg">
+<img id="control" src="9.jpg">
+<img id="control" src="10.jpg">
+
+<div class="card">
+<h2>❤️ Together Since 08/09/2024 ❤️</h2>
+<div class="counter">
+<div><span id="days">0</span><p>Days</p></div>
+<div><span id="hours">0</span><p>Hours</p></div>
+<div><span id="minutes">0</span><p>Minutes</p></div>
+<div><span id="seconds">0</span><p>Seconds</p></div>
+</div>
+</div>
+
+<div class="card">
+<p>كل ثانية وأنتِ معايا هي أحلى ثانية في حياتي ❤️</p>
+</div>
+
+<button onclick="showFinal()">🎁 Open The Last Surprise</button>
+
+<audio id="song" loop>
+<source src="bahbak-ana.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div id="final" class="screen hidden">
+<h1 class="glow">❤️ Maya ❤️</h1>
+<div class="card">
+<p>
+مهما كتبت هنا مش هيكفي أوصف قد إيه وجودك مغير حياتي للأحسن ❤️<br><br>
+كل صورة هنا وراها ذكرى جميلة، وكل يوم بيعدي وأنا معاكي بتأكد إنك أحلى حاجة حصلتلي.<br><br>
+بحبك يا Maya ❤️
+</p>
+</div>
+</div>
+
+<script>
+const login=document.getElementById("login");
+const main=document.getElementById("main");
+const finalPage=document.getElementById("final");
+
+const images=[
+"images/photo1.jpg","images/photo2.jpg","images/photo3.jpg","images/photo4.jpg","images/photo5.jpg",
+"images/photo6.jpg","images/photo7.jpg","images/photo8.jpg","images/photo9.jpg","images/photo10.jpg"
+];
+
+let current=0, sliderStarted=false;
+
+function changeImage(){
+ current=(current+1)%images.length;
+ document.getElementById("slide").src=images[current];
+}
+
+function openGift(){
+ if(document.getElementById("pass").value==="Loveyou"){
+   login.classList.add("hidden");
+   main.classList.remove("hidden");
+   document.getElementById("song").play().catch(()=>{});
+   if(!sliderStarted){
+      setInterval(changeImage,3000);
+      sliderStarted=true;
+   }
+ }else{
+   alert("Wrong Password ❤️");
+ }
+}
+
+function showFinal(){
+ main.classList.add("hidden");
+ finalPage.classList.remove("hidden");
+}
+
+const startDate=new Date(2024,8,8);
+const daysEl=document.getElementById("days");
+const hoursEl=document.getElementById("hours");
+const minutesEl=document.getElementById("minutes");
+const secondsEl=document.getElementById("seconds");
+
+function updateCounter(){
+ const diff=new Date()-startDate;
+ daysEl.textContent=Math.floor(diff/86400000);
+ hoursEl.textContent=Math.floor(diff/3600000)%24;
+ minutesEl.textContent=Math.floor(diff/60000)%60;
+ secondsEl.textContent=Math.floor(diff/1000)%60;
+}
+updateCounter();
+setInterval(updateCounter,1000);
+
+for(let i=0;i<40;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(5+Math.random()*8)+"s";
+ document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
